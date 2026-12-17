@@ -1,396 +1,117 @@
 # NeuraWord Next
 
-**NeuraWord Next** is a single-file, browser-based word processor designed to feel like a modern desktop writing suite while staying portable, editable, and easy to run. It combines rich document editing, AI-style writing tools, templates, review workflows, layout controls, export tools, inking, mail merge, accessibility options, and local collaboration features inside one HTML file.
+NeuraWord is a browser-based word processor you can run from a single HTML file. Draft a report, navigate it by heading, review edits and export a Word document or PDF. The editor, fonts and core libraries are bundled in [`index.html`](./index.html), so you can keep writing offline without an account or build step.
 
-No installation is required. Open the HTML file in a modern browser and start writing.
+[Download the repository ZIP](https://github.com/kai9987kai/Neuraword/archive/refs/heads/main.zip) · [Saving and exporting](#saving-and-exporting) · [Keyboard shortcuts](#keyboard-shortcuts) · [NeuraAI](#neuraai)
 
----
+## Start writing
 
-## Key Features
+1. Download and extract the ZIP, then open **`index.html`** in a recent browser. Chrome or Edge is a good starting point.
+2. Explore the illustrated sample, choose **Templates**, or click **+** beside **Workspace** for a blank document.
+3. Click the document name at the top to rename it. Use **My documents** to switch between local drafts.
+4. Apply a heading style to a paragraph. It appears in **Document outline**, where you can click it to jump back to that section.
 
-### Rich Word Processing
+> [!TIP]
+> **Ctrl/Cmd + S downloads an HTML copy.** To continue editing on another device with your notes, ink and revision history, choose **Export → Project backup (.nword)**. Then use **Open file** on the other device.
 
-* Word-style ribbon interface with tabs for File, Home, Insert, Layout, Review, View, AI Tools, Collaborate, Tools, and Plugins
-* Editable page canvas with document-style paper layout
-* Headings, paragraphs, quotes, lists, tables, links, images, symbols, code blocks, charts, QR codes, equations, and diagrams
-* Font controls, size controls, color controls, highlighting, alignment, indentation, spacing, and formatting commands
-* Context menu and slash command menu for faster editing
-* Command palette for quick access to tools
+## Saving and exporting
 
-### Document Layout
+Autosave keeps drafts in the current browser profile using IndexedDB, with a local storage fallback. Moving the app to a different location, switching profiles or clearing site data can make drafts unavailable. Keep a separate backup of important work.
 
-* Page size and orientation tools
-* Margins, columns, breaks, and spacing controls
-* Line numbering
-* Hyphenation toggle
-* Focus mode, reading mode, print layout, and outline view
-* Zoom controls
-* Selection pane for locating document objects
-* Object positioning, wrapping, rotating, grouping, alignment, and layer controls
+| Your goal | Choose | What to expect |
+| --- | --- | --- |
+| Continue editing elsewhere | Project backup (`.nword`) | Preserves document content, layout, notes, ink, saved versions and the tracked-edit baseline. |
+| Exchange an editable document | Word document (`.docx`) | Creates an Office Open XML file with headings, common formatting, tables and embedded pictures. Check complex layouts after conversion. |
+| Make a searchable PDF | Print / Save as PDF | Use the browser’s print dialogue for selectable text and manual page breaks. |
+| Capture the appearance of a page | PDF download (`.pdf`) | Renders pages as images. Remote images may be missing if their host blocks capture. |
+| Publish or reuse the text | Web page, Markdown or plain text | HTML retains rich content. Markdown and plain text simplify formatting. |
 
-### Review and Editing Tools
+**Open file** reads HTML, plain text, Markdown, DOCX and NeuraWord project files. The separate **Legacy Word HTML (.doc)** option exports HTML for older workflows.
 
-* Spell check and grammar-style suggestions
-* Find and replace
-* Comments
-* Track changes style marking
-* Version history
-* Document statistics
-* Readability and insight panel
-* Accessibility checker
+> [!IMPORTANT]
+> Project backups can contain earlier drafts and deleted passages. Check what you share. Read-only mode helps prevent accidental edits but does not encrypt the document.
 
-### AI-Style Writing Tools
+## Writing and review
 
-NeuraWord includes browser-side AI-style helpers that operate locally on the current document or selected text.
+- **Write without distractions.** Set a word goal, start the focus timer or enter Focus mode. Press **Esc** to return to the workspace.
+- **Review a draft.** Select text to add a comment. Turn on **Review → Track Changes** before editing, then open the **Reviewing Pane** to compare the text. Accept and reject apply to the whole batch, including formatting and ink.
+- **Keep a checkpoint.** Open **Version history** before a substantial rewrite. Compare or restore earlier snapshots. Each draft keeps up to 30 snapshots, subject to size limits.
+- **Find a passage.** Search by case, whole word or regular expression. Matches are evaluated within individual text nodes, so a phrase split across formatting boundaries may need a shorter search.
+- **Check readability.** The insights panel shows word count, reading time and estimated English Flesch reading ease. Click a suggestion to locate the passage.
+- **Adjust the workspace.** In **Preferences**, choose a theme, increase interface text size, adjust letter and word spacing, reduce motion or enable high contrast.
 
-* Rewrite
-* Summarize
-* Expand
-* Shorten
-* Change tone
-* Brainstorm
-* Create outline
-* Generate meeting notes
-* Smart compose
-* Auto title suggestions
-* Extract action items
-* Convert text into tables or structured content
+## Insert tools
 
-These tools are designed to work without an external AI account. True model-powered AI can be connected later through an API/backend.
+| Where | What you can do |
+| --- | --- |
+| **Insert** | Add images, editable tables, charts, checklists, citations, a bibliography and LaTeX equations. Double-click a picture to edit its description or width. |
+| **Insert → 3D Models** | Rotate the sample cube or load a Wavefront OBJ mesh. Insert the chosen view as a static image. |
+| **Insert → Excel Spreadsheet** | Try a two-cell sum. Double-click either input to replace its value and recalculate the result. |
+| **Plugins** | Render Mermaid diagrams and QR codes, build a word cloud, or insert a Kanban board or timeline. |
+| **Review** | Draw on the page, erase ink and record voice notes where microphone access is available. |
+| **Tools** | Generate personalised letters, envelopes and label sheets. |
 
-### Inking and Annotation
+### Try a mail merge
 
-* Draw directly over the page
-* Toggle inking mode
-* Use eraser mode
-* Keep annotations visually layered over the document
-
-### Mail Merge, Labels, and Envelopes
-
-* Mail merge using `{{FieldName}}` placeholders
-* Paste CSV data and generate personalized pages
-* Create printable labels
-* Create envelope layouts with return and recipient addresses
-
-### Export and Import
-
-* Open local HTML/text documents
-* Save as HTML
-* Export as PDF
-* Export Word-compatible document format
-* Export Markdown/plain text where supported
-* Print documents
-* Copy document content
-
-### Collaboration and Sync
-
-* Local cross-tab sync using the browser `BroadcastChannel` API
-* Realtime local collaboration simulation between tabs/windows of the same browser
-* Useful for testing collaboration workflows without a server
-
-True internet-based collaboration would require a backend service.
-
-### Plugins and Add-ins
-
-* Built-in add-in gallery
-* Kanban board insert
-* Timeline insert
-* Citation insert
-* Word cloud/plugin-style tools
-* Wikipedia summary importer
-* Extensible plugin structure for future tools
-
-### Accessibility and Customization
-
-* Light, dark, sepia, and high-contrast themes
-* Larger interface text option
-* Dyslexia-friendly font spacing option
-* Reduce motion option
-* Customizable ribbon visibility
-* Keyboard shortcuts viewer
-* Autosave controls
-
----
-
-## Getting Started
-
-1. Save the NeuraWord HTML file to your computer.
-2. Open it in a modern browser such as Chrome, Edge, Firefox, or Safari.
-3. Start typing in the document page.
-4. Use the ribbon tabs at the top to access editing, layout, insert, review, AI, and export tools.
-5. Save or export your document when finished.
-
-Because NeuraWord is a single-file app, you can move it between computers, keep it on a USB drive, or host it on a static website.
-
----
-
-## Recommended Browser Support
-
-NeuraWord works best in recent versions of:
-
-* Google Chrome
-* Microsoft Edge
-* Firefox
-* Safari
-
-Some features depend on browser APIs and may vary by browser.
-
-| Feature             | Browser/API Requirement              |
-| ------------------- | ------------------------------------ |
-| PDF export          | `html2canvas` and `jsPDF` libraries  |
-| Speech/dictation    | Browser speech recognition support   |
-| Read aloud          | Speech synthesis support             |
-| Local collaboration | `BroadcastChannel` support           |
-| Clipboard tools     | Clipboard permissions                |
-| Wikipedia lookup    | Internet connection and fetch access |
-| Inking              | Canvas and pointer events            |
-
----
-
-## How to Use Important Features
-
-### Formatting Text
-
-Select text and use the Home tab to apply bold, italic, underline, alignment, headings, color, highlighting, lists, indentation, and other formatting.
-
-### Using the Command Palette
-
-Open the command palette to quickly search for and run tools without navigating the ribbon.
-
-### Using Slash Commands
-
-Type `/` in the editor to open quick insert options such as headings, tables, quotes, callouts, and other document blocks.
-
-### Mail Merge
-
-1. Add placeholders to your template using double braces, for example:
-
-   ```text
-   Dear {{Name}},
-
-   Thank you for your interest in {{Topic}}.
-   ```
-
-2. Paste CSV data with matching column names:
-
-   ```csv
-   Name,Topic
-   Alice,NeuraWord
-   Sam,AI writing
-   ```
-
-3. Run Mail Merge to generate personalized document pages.
-
-### Inking
-
-Use the inking tool to enable drawing mode. Draw directly over the page. Toggle the eraser to remove ink strokes.
-
-### Local Collaboration
-
-Turn on cloud sync or realtime collaboration, then open the same HTML file in another tab. Changes can be mirrored locally between tabs using browser messaging.
-
-This is local-only. It does not sync between different computers without a backend.
-
----
-
-## What Is Fully Local?
-
-NeuraWord is designed to work as a browser-only app. Many advanced features run fully inside the browser:
-
-* Editing
-* Formatting
-* Templates
-* Autosave
-* Version history
-* Inking
-* Mail merge
-* Labels and envelopes
-* Local export
-* Local collaboration simulation
-* Accessibility settings
-* Command palette
-* Plugin-style inserts
-
----
-
-## What Needs a Backend for Production Use?
-
-Some features are implemented as local simulations or browser-side prototypes because a true production version would need a server, cloud storage, authentication, or external APIs.
-
-These include:
-
-* Real cloud sync across devices
-* Real multi-user collaboration over the internet
-* User accounts
-* Team permissions
-* Real AI model calls
-* App marketplace purchases/downloads
-* Secure document sharing links
-* Persistent server-side document storage
-
-The current version is ideal as a powerful prototype, offline editor, static web app, or foundation for a full production system.
-
----
-
-## Project Structure
-
-NeuraWord is intentionally contained in one HTML file.
-
-Typical sections include:
+Open **Tools → Mail Merge** and enter a template using field names in double braces.
 
 ```text
-index.html
-├── <head>
-│   ├── External library links
-│   ├── App metadata
-│   └── CSS styles
-├── <body>
-│   ├── Ribbon interface
-│   ├── Workspace panels
-│   ├── Editable document canvas
-│   ├── AI drawer
-│   ├── Modals and menus
-│   └── Hidden file inputs
-└── <script>
-    ├── App state
-    ├── UI binding
-    ├── Formatting commands
-    ├── Insert tools
-    ├── Layout tools
-    ├── Review tools
-    ├── AI-style tools
-    ├── Export/import tools
-    ├── Collaboration tools
-    ├── Plugin tools
-    └── Utility functions
+Dear {{Name}},
+
+Your workshop on {{Topic}} starts at {{Time}}.
 ```
 
----
+Paste CSV data with matching column names.
 
-## External Libraries Used
-
-NeuraWord may use CDN-loaded libraries for enhanced functionality:
-
-* Font Awesome for icons
-* KaTeX for math rendering
-* html2canvas for page capture
-* jsPDF for PDF export
-* Chart.js for charts
-* QRCode for QR generation
-* Mermaid for diagrams
-* Diff.js for document comparison/versioning
-
-If the app is used offline, features depending on CDN libraries may require locally bundled versions of those libraries.
-
----
-
-## Development Notes
-
-### Design Goals
-
-* Keep the app portable
-* Preserve all existing features
-* Replace empty placeholders with useful browser-side functionality
-* Provide graceful fallbacks where browser or backend support is unavailable
-* Make the UI feel like a full desktop writing suite
-* Keep the code easy to extend
-
-### Extending the App
-
-To add a new ribbon command:
-
-1. Add a button with a `data-action` value.
-2. Create a matching `window.functionName` handler in the script.
-3. Use existing helpers such as `insertHTML`, `openModal`, `toast`, `page`, and `updateEverything`.
-
-Example:
-
-```html
-<button data-action="myNewTool">My Tool</button>
+```csv
+Name,Topic,Time
+Alex,Level design,10:00
+Sam,"Lighting, colour and mood",11:30
 ```
 
-```js
-window.myNewTool = function () {
-  insertHTML('<p>New content</p>');
-  toast('My Tool inserted content.');
-};
+Choose **Generate merged pages** to insert one letter per row. Check the print preview before printing.
+
+## NeuraAI
+
+**Local tools** work without a model or API key. They rank sentences for summaries, find passages matching a question, flag common writing issues and extract likely action items. Smart Compose offers short completions that you can accept with **Tab**.
+
+**Optional model connection** enables generative editing and translation. Open **AI Tools → Model settings**, enter an OpenAI-compatible chat completions URL and the model name served there, then choose **Connect for this tab**. For example, a local server might expose `http://localhost:1234/v1/chat/completions`.
+
+The server must allow requests from the browser. Use HTTPS for remote endpoints. The app has no API-key field. When connected, model requests send your prompt and the selected text, or the document text if nothing is selected, to that endpoint. Choose **Use local rules** to disconnect.
+
+## Offline use and tab sync
+
+Editing, templates, local history, mail merge, diagrams, equations and core exports work from the downloaded file. Online media, URL imports and web lookups need network access. Dictation depends on browser support and may send audio to a browser speech service.
+
+**Collaborate** uses `BroadcastChannel` to mirror snapshots between tabs in the same browser profile and origin. Start a session in one tab and enter its code through **Join Session** in another. Take turns editing because concurrent changes cannot be merged automatically.
+
+If direct file access prevents tab sync, serve the repository locally and open the same address in both tabs.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
----
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). This address has its own browser storage. Export a project backup before switching from the downloaded file.
 
-## Known Limitations
+## Keyboard shortcuts
 
-* Some browser APIs require user permission.
-* Some features may behave differently across browsers.
-* PDF export accuracy depends on browser rendering and document complexity.
-* Word-compatible export is HTML-based, not a native `.docx` package.
-* True cloud sync and internet collaboration require a backend.
-* Real AI generation requires connecting an AI API.
-* CDN-loaded libraries require internet access unless bundled locally.
+| Shortcut | Action |
+| --- | --- |
+| **Ctrl/Cmd + K** | Search tools and commands |
+| **Ctrl/Cmd + F** | Find and replace |
+| **Ctrl/Cmd + S** | Download an HTML copy |
+| **Ctrl/Cmd + Shift + S** | Download a visual PDF |
+| **Ctrl/Cmd + Z** / **Ctrl/Cmd + Shift + Z** | Undo / redo |
+| **/** | Open quick inserts while typing |
+| **Tab** | Accept a Smart Compose suggestion or move to the next table cell |
+| **Esc** | Dismiss a menu, stop drawing or exit Focus mode |
 
----
+## Development
 
-## Suggested Future Improvements
+The application lives in [`index.html`](./index.html). Search for `function bindUI()` to find event handling, `function exportDocx()` for Word export, or `function sanitizeImportedHtml` for the import filter. New ribbon buttons use `data-action` to call a matching handler.
 
-* Native `.docx` import/export using a dedicated document library
-* Real backend collaboration using WebSockets or CRDTs
-* Cloud document storage
-* User accounts and sharing permissions
-* Real AI provider integration
-* Offline service worker support
-* Plugin marketplace system
-* Better mobile editing interface
-* More advanced table editing
-* Multi-page document pagination
-* Footnotes/endnotes manager
-* Citation bibliography generator
-* Template marketplace
-* Document encryption
+After an editing change, try formatting a selection, undoing it, reloading the draft and reopening a project backup. For export changes, check a document containing headings, a table and an image in the target reader.
 
----
+## Licence
 
-## Troubleshooting
-
-### PDF export does not work
-
-Make sure the browser has internet access to load `html2canvas` and `jsPDF`, or bundle those libraries locally.
-
-### Dictation does not work
-
-Speech recognition is browser-dependent. Try Chrome or Edge and allow microphone permissions.
-
-### Local collaboration does not sync
-
-Use a browser that supports `BroadcastChannel`, and open the same app in another tab of the same browser profile.
-
-### Wikipedia import fails
-
-Check internet access. Some local file/browser security settings may block external fetch requests.
-
-### Formatting behaves inconsistently
-
-Some rich text editing relies on browser editing behavior. Try a modern Chromium-based browser for the most consistent result.
-
----
-
-## License
-
-Add your preferred license here.
-
-Example:
-
-```text
-MIT License
-```
-
----
-
-## Credits
-
-NeuraWord Next was designed as an advanced single-file web word processor prototype with a focus on portability, rich editing, browser-native productivity tools, and extensibility.
-
----
-
-## Status
-
-**Current status:** Advanced browser-based prototype / sin
+NeuraWord is distributed under the [GNU General Public License v3.0](./LICENSE). Bundled dependencies have their own licence notices under **Preferences → Licences**.
